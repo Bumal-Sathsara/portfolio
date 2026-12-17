@@ -1340,3 +1340,44 @@ img {
     .nav-link { font-size: 0.85rem; }
     .logo { font-size: 1.15rem; }
 }
+
+/* Professional portrait frame */
+.profile-glow-ring {
+    width: 320px;
+    height: 400px;
+    padding: 0;
+    border-radius: 20px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-hover);
+    box-shadow: 14px 14px 0 -1px rgba(123, 47, 190, 0.35), 0 20px 50px rgba(0, 0, 0, 0.45);
+    animation: none;
+}
+.profile-img {
+    border: none;
+    border-radius: 19px;
+    object-fit: cover;
+    object-position: center top;
+    animation: none;
+}
+@media (max-width: 768px) {
+    .profile-glow-ring { width: 240px; height: 300px; }
+}
+
+/* Full portrait: 3:4 frame (nothing cropped) with gentle motion */
+.profile-glow-ring { width: 320px; height: auto; aspect-ratio: 326 / 435; background: #fff; animation: portrait-float 6s ease-in-out infinite; }
+.profile-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@keyframes portrait-float {
+    0%, 100% { transform: translateY(0); box-shadow: 14px 14px 0 -1px rgba(123, 47, 190, 0.35), 0 0 30px rgba(123, 47, 190, 0.2); }
+    50% { transform: translateY(-10px); box-shadow: 14px 14px 0 -1px rgba(123, 47, 190, 0.35), 0 0 55px rgba(157, 78, 221, 0.45); }
+}
+@media (max-width: 768px) { .profile-glow-ring { width: 240px; height: auto; } }
+@media (prefers-reduced-motion: reduce) { .profile-glow-ring { animation: none; } }
+
+/* Round portrait, as on the CV */
+.profile-glow-ring { width: 340px; height: 340px; aspect-ratio: 1; padding: 7px; border: none; border-radius: 50%; background: linear-gradient(135deg, var(--primary-accent), var(--accent-hover)); }
+.profile-img { border-radius: 50%; object-fit: cover; object-position: center; background: #fff; }
+@keyframes portrait-float {
+    0%, 100% { transform: translateY(0); box-shadow: 0 0 30px 6px rgba(123, 47, 190, 0.3); }
+    50% { transform: translateY(-10px); box-shadow: 0 0 55px 12px rgba(157, 78, 221, 0.45); }
+}
+@media (max-width: 768px) { .profile-glow-ring { width: 260px; height: 260px; } }
