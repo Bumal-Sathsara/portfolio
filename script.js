@@ -4,20 +4,6 @@
  * Scroll-reveal animations, and Active nav link scroll highlighter.
  */
 
-// ==========================================================================
-// GALLERY CONFIGURATION: Add your filenames here when uploading new assets!
-// ==========================================================================
-const CREATIVE_GALLERY_CONFIG = {
-    photographs: [
-        'N1.jpeg',
-        'N2.jpeg',
-        'N3.jpeg'
-    ],
-    videos: [
-        'V1.mp4'
-    ]
-};
-
 document.addEventListener('DOMContentLoaded', () => {
     
     /* ==========================================================================
@@ -83,10 +69,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const typingElement = document.getElementById('typing-element');
     const titles = [
         "Data Science Undergraduate",
-        "AI Engineer",
-        "Machine Learning Enthusiast",
-        "Video Editor",
-        "Content Creator"
+        "AI & ML Enthusiast",
+        "RAG & LLM Developer",
+        "Award-Winning Co-Author"
     ];
     
     let currentTitleIndex = 0;
@@ -187,85 +172,4 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach(section => {
         navObserver.observe(section);
     });
-
-    /* ==========================================================================
-       6. DYNAMIC CREATIVE GALLERY POPULATOR
-       ========================================================================== */
-    const photographyGallery = document.getElementById('photography-gallery');
-    const videosGallery = document.getElementById('videos-gallery');
-    const lightboxModal = document.getElementById('lightbox-modal');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxClose = document.getElementById('lightbox-close');
-
-    // Populate Photography Gallery
-    if (photographyGallery && CREATIVE_GALLERY_CONFIG.photographs) {
-        CREATIVE_GALLERY_CONFIG.photographs.forEach(filename => {
-            const imgWrapper = document.createElement('div');
-            imgWrapper.className = 'gallery-img-wrapper';
-            
-            const img = document.createElement('img');
-            img.src = `assets/photographs/${filename}`;
-            img.alt = 'Nature Photography';
-            img.className = 'gallery-img';
-            img.loading = 'lazy';
-            
-            imgWrapper.appendChild(img);
-            photographyGallery.appendChild(imgWrapper);
-            
-            // Open in Lightbox on click
-            imgWrapper.addEventListener('click', () => {
-                if (lightboxModal && lightboxImg) {
-                    lightboxImg.src = img.src;
-                    lightboxModal.classList.add('open');
-                    document.body.style.overflow = 'hidden'; // Lock scrolling
-                }
-            });
-        });
-    }
-
-    // Close Lightbox
-    if (lightboxClose && lightboxModal) {
-        const closeLightbox = () => {
-            lightboxModal.classList.remove('open');
-            // Check if mobile menu is also closed before unlocking body scroll
-            const navMenu = document.getElementById('nav-menu');
-            if (!navMenu || !navMenu.classList.contains('open')) {
-                document.body.style.overflow = '';
-            }
-        };
-        
-        lightboxClose.addEventListener('click', closeLightbox);
-        lightboxModal.addEventListener('click', (e) => {
-            if (e.target === lightboxModal) {
-                closeLightbox();
-            }
-        });
-        
-        // Escape key to close
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeLightbox();
-            }
-        });
-    }
-
-    // Populate Videos Gallery
-    if (videosGallery && CREATIVE_GALLERY_CONFIG.videos) {
-        CREATIVE_GALLERY_CONFIG.videos.forEach(filename => {
-            const videoWrapper = document.createElement('div');
-            videoWrapper.className = 'gallery-video-wrapper';
-            
-            const video = document.createElement('video');
-            video.className = 'gallery-video';
-            video.controls = true;
-            
-            const source = document.createElement('source');
-            source.src = `assets/videos/${filename}`;
-            source.type = 'video/mp4';
-            
-            video.appendChild(source);
-            videoWrapper.appendChild(video);
-            videosGallery.appendChild(videoWrapper);
-        });
-    }
 });

@@ -1079,6 +1079,23 @@ img {
     color: var(--text-dim);
 }
 
+/* Research, photos and extras */
+.award-badge { display: inline-flex; align-items: center; gap: 8px; margin: -15px 0 30px; padding: 8px 16px; border: 1px solid var(--border-hover); border-radius: 30px; background: var(--bg-secondary); color: var(--accent-hover); font-size: 0.9rem; font-weight: 600; }
+.research-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: center; }
+.research-text { color: var(--text-muted); margin-bottom: 16px; }
+.research-text strong { color: var(--text-main); }
+.research-btn { margin-top: 20px; }
+.section-photo { width: 100%; border-radius: var(--border-radius); border: 1px solid var(--border-color); }
+.timeline-content .section-photo { margin-top: 20px; }
+.sub-heading { text-align: center; font-size: 1.6rem; margin: 70px 0 30px; color: var(--accent-hover); }
+.cert-link { color: var(--accent-hover); font-size: 0.9rem; margin-top: 6px; text-decoration: underline; }
+.email-panel { text-align: center; }
+
+@media (max-width: 768px) {
+    .research-grid { grid-template-columns: 1fr; }
+    .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+}
+
 /* ==========================================================================
    KEYFRAME ANIMATIONS
    ========================================================================== */
@@ -1316,4 +1333,10 @@ img {
     .btn-submit {
         width: 100%;
     }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .nav-links { gap: 16px; }
+    .nav-link { font-size: 0.85rem; }
+    .logo { font-size: 1.15rem; }
 }
